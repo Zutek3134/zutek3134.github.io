@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L600WZGDFY"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+    <meta name="robots" content="index, follow">
+    <title>Bordle — World Border Guessing Puzzle</title>
+    <meta name="description" content="Play Bordle, a world border guessing game. Yet another geography territory guessing game.">
+    <link rel="canonical" href="https://zutek3134.taipei/lab/bordle/">
+    <meta name="author" content="Zutek">
+    <meta name="theme-color" content="#9058b9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#deb680" media="(prefers-color-scheme: dark)" />
+    <link class="head-site-favicon" rel="icon" type="image/png" sizes="16x16" href="/images/favicons/light-16.png">
+    <link class="head-site-favicon" rel="icon" type="image/png" sizes="32x32" href="/images/favicons/light-32.png">
+    <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/images/favicons/appletouchicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta property="og:site_name" content="Zutek's Secret Hideout">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://zutek3134.taipei/lab/bordle/">
+    <meta property="og:locale" content="en">
+    <meta property="og:title" content="Bordle — World Border Guessing Puzzle">
+    <meta property="og:description" content="Play Bordle, a world border guessing game. Yet another geography territory guessing game.">
+    <meta property="og:image" content="https://zutek3134.taipei/images/banner_goforword.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://zutek3134.taipei/images/banner_goforword.png">
+    <meta name="twitter:title" content="Bordle — World Border Guessing Puzzle">
+    <meta name="twitter:description" content="Play Bordle, a world border guessing game. Yet another geography territory guessing game.">
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Chiron+GoRound+TC:wght@300..700&family=Huninn&family=Montserrat:ital,wght@0,300..700;1,300..700&family=Noto+Sans+Mono:wdth,wght@75,300..700;100,300..700&display=swap"
+      media="print"
+      crossorigin="anonymous"
+      onload="this.media='all'">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Chiron+GoRound+TC:wght@300..700&family=Huninn&family=Montserrat:ital,wght@0,300..700;1,300..700&family=Noto+Sans+Mono:wdth,wght@75,300..700;100,300..700&display=swap" crossorigin="anonymous">
+</noscript>
+    <link rel="stylesheet" href="/styles/global.css">
+    <link rel="stylesheet" href="/styles/utilities.css">
+<link rel="stylesheet" href="/components/dropdown/style.css">
+<script src="/components/dropdown/script.js" defer></script>
+<link rel="stylesheet" href="/components/modal/style.css">
+<script src="/components/modal/script.js" defer></script>
+<link rel="stylesheet" href="/components/snackbar/style.css">
+<script src="/components/snackbar/script.js" defer></script>
+<link rel="stylesheet" href="/components/snapshot/style.css">
+<script src="/components/snapshot/script.js" defer></script>
+<script src="/components/confetti/script.js" defer></script>
+<link rel="stylesheet" href="bordle.css">
+    
+    
+    <script defer>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-L600WZGDFY');
+    </script>
+</head>
+
+<body>
+    <div class="site-global-scope layout-variant-gameInfo">
+        <header style="pointer-events: none;">
+            <button id="header-btn-asideOpen" class="btn btn-text" draggable="false" aria-label="Open Sidebar" data-balloon-pos="down-left" style="pointer-events: auto;">
+                <svg class="material-symbols-rounded" aria-hidden="true"><use href="/images/symbols_rounded.svg#zeeb"></use></svg>
+            </button>
+            <button id="about-game" class="btn btn-info" draggable="false" aria-label="Tutorial" data-balloon-pos="down" style="pointer-events: auto;" onclick="openModal('about')">
+                <svg class="material-symbols-rounded" aria-hidden="true"><use href="/images/symbols_rounded.svg#info"></use></svg>
+            </button>
+        </header>
+        <aside id="sidebarMenu" class="close display-none">
+            <div id="sidebarMenu-bg"></div>
+            <div id="sidebarMenu-content">
+                <!-- <a href="/" class="btn btn-secondary" draggable="false">
+                    <svg class="material-symbols-rounded" aria-hidden="true"><use href="/images/symbols_rounded.svg#home"></use></svg>
+                    <span>Homepage</span>
+                </a> -->
+                <button class="btn btn-secondary" onclick="window.Utils.scrollToTop()">
+                    <svg class="material-symbols-rounded" aria-hidden="true"><use href="/images/symbols_rounded.svg#vertical_align_top"></use></svg>
+                    <span>Back to Top</span>
+                </button>
+                <!-- <button class="btn btn-secondary">
+                    <svg class="material-symbols-rounded" aria-hidden="true"><use href="/images/symbols_rounded.svg#share"></use></svg>
+                  <span>Share Page</span>
+                </button> -->
+                <div class="dropdown">
+<button class="btn btn-secondary btn-wide input-group-first-child input-group-item dropdown-trigger" 
+  popovertarget="breadcrumb-menu"
+  style="anchor-name: --brd-btn;"
+  >
+<svg class="material-symbols-rounded display-none" aria-hidden="true"><use href="/images/symbols_rounded.svg#zeeb"></use></svg>
+<svg class="material-symbols-rounded " aria-hidden="true"><use href="/images/symbols_rounded.svg#timeline"></use></svg>
+<span class="aside-label">Breadcrumbs</span>
+<svg class="material-symbols-rounded dropdown-icon" aria-hidden="true"><use href="/images/symbols_rounded.svg#arrow_menu_open"></use></svg>
+</button>
+<div id="breadcrumb-menu" class="dropdown-menu input-group-vertical" role="menu" popover style="position-anchor: --brd-btn;"><a class="btn btn-secondary btn-tonal btn-wide dropdown-item" role="menuitem" href="/">Home</a><a class="btn btn-secondary btn-tonal btn-wide dropdown-item" role="menuitem" href="/lab/">Secret Lab</a><a class="btn btn-secondary btn-fill btn-wide dropdown-item" aria-disabled="true" role="menuitem" aria-current="page">Bordle</a></div></div>
+                
+                <button id="header-btn-themeSwitch" class="btn btn-secondary">
+                    <svg class="material-symbols-rounded hide-in-light" aria-hidden="true"><use href="/images/symbols_rounded.svg#dark_mode"></use></svg>
+                    <svg class="material-symbols-rounded hide-in-dark" aria-hidden="true"><use href="/images/symbols_rounded.svg#light_mode"></use></svg>
+                    <span>Theme</span>
+                </button>
+                
+            </div>
+        </aside>
+
+        <section id="alert-banner-area">
+            <div id="lang-suggest-banner" class="alert alert-info mar-t-1 fullscreenLink-container font-normal display-none" lang="en">
+                <div class="alert-icon"></div>
+                <p class="alert-message" aria-hidden="true">This page is available in your language. Click to switch.</p>
+                <a href="#!" class="btn fullscreenLink"><span class="sr-only">This page is available in your language. Click to switch.</span></a>
+                <button class="btn btn-danger fullscreenLink-dismiss" aria-label="close"><svg class="material-symbols-rounded" aria-hidden="true"><use href="/images/symbols_rounded.svg#close"></use></svg></button>
+            </div>
+        </section>
+
+        <main>
+            
+
+<dialog id="modal-about" class="modal">
+    <div class="content">
+        <div class="header">
+            <h2>Bordle</h2>
+            <button class="btn btn-secondary btn-fill btn-modal-close" aria-label="Close" onclick="closeModal()"></button>
+        </div>
+
+        <div class="body">
+            <h3>Goal</h3>
+            <p>Identify the territory from its silhouette.</p>
+
+            <h3>Playing</h3>
+            <p>Tap <strong>Input Guess</strong>, then tap a name in the picker. Every guess returns 3 signals.</p>
+
+            <h3>Reading The Signals</h3>
+            <div class="help-hint-list input-group-vertical" style="--round-colour: var(--secondary)">
+                <div class="help-hint">
+                    <div class="help-hint-visual">
+                        <svg class="dial" viewBox="-22 -22 44 44" aria-hidden="true">
+                            <circle class="dial-ring" r="20"></circle>
+                            <g class="dial-ticks">
+                                <line x1="0" y1="-20" x2="0" y2="-16.5"></line>
+                                <line x1="20" y1="0" x2="16.5" y2="0"></line>
+                                <line x1="0" y1="20" x2="0" y2="16.5"></line>
+                                <line x1="-20" y1="0" x2="-16.5" y2="0"></line>
+                            </g>
+                            <g transform="rotate(45)" class="dial-arrow">
+                                <path d="M0,-12.5 L4.1,5.6 L0,2.4 L-4.1,5.6 Z" stroke-width="0.8" stroke-linejoin="round"></path>
+                            </g>
+                            <circle class="dial-hub" r="1.5"></circle>
+                        </svg>
+                        <div class="dial-deg">45°</div>
+                    </div>
+                    <div class="help-hint-text">
+                        <div class="help-hint-label">Direction</div>
+                        Points from your guess toward the target. Measured on the flat reference map.
+                    </div>
+                </div>
+
+                <div class="help-hint">
+                    <div class="help-hint-visual">
+                        <div class="bar bar-tz help-bar">
+                            <div class="tz-seg" style="left:54%;width:14%;"></div>
+                            <div class="tz-you"></div>
+                        </div>
+                    </div>
+                    <div class="help-hint-text">
+                        <div class="help-hint-label">Time Zone</div>
+                        How far ahead or behind the capital of the target is.
+                    </div>
+                </div>
+
+                <div class="help-hint">
+                    <div class="help-hint-visual">
+                        <div class="bar bar-prox help-bar">
+                            <div class="bar-fill" style="width:75%;"></div>
+                        </div>
+                    </div>
+                    <div class="help-hint-text">
+                        <div class="help-hint-label">Closeness</div>
+                        A 0–100% number. Distance of closeness.
+                    </div>
+                </div>
+            </div>
+
+            <h3>The Map</h3>
+            <p>Each guess is plotted with a coloured pin. The pin of the target appears when the round ends.</p>
+
+            <h3>Daily Mode</h3>
+            <p>Coming Soon! It’ll function like <a href="../mrtpro/" class="inlineLink">How Did We Get There</a> basically.</p>
+        </div>
+
+        <div class="footer">
+            <p class="text-centre"><span id="label-client-version-date">14<sup>th</sup> Dec, 2026</span> — <span id="label-client-version">v0.1.0</span></p>
+        </div>
+    </div>
+</dialog>
+
+<section class="container-wider fullscreen display-flex flex-vertical">
+    <div class="header-btn-group">
+        <h1 style="font-size: 2rem;">Bordle <small style="opacity: 0.5; margin-left: 0.25rem;">(BETA)</small></h1>
+        <div class="inner-btn-group text-small">
+            <p id="mapLabel" class="mar-0"></p>
+        </div>
+    </div>
+
+    <div id="game-area" class="mar-t-1 flex-1">
+        <div id="left-area">
+            <div id="guess-list-scroll">
+                <div id="feedback" class="input-group-vertical"></div>
+            </div>
+            <div class="inGame-show text-small">
+                <div class="input-group-horizontal" style="display: grid; grid-template-columns: auto 1fr;">
+                    <button id="giveup-btn" class="btn btn-fill btn-danger">
+                        <svg class="material-symbols-rounded" aria-hidden="true"><use href="/images/symbols_rounded.svg#waving_hand"></use></svg>
+                        <span>Quit</span>
+                    </button>
+                    <button id="open-picker-btn" class="btn btn-fill btn-primary">
+                        <svg class="material-symbols-rounded" aria-hidden="true"><use href="/images/symbols_rounded.svg#input"></use></svg>
+                        <span>Input Guess</span>
+                    </button>
+                </div>
+            </div>
+            <div class="inGame-hide text-small">
+                <div class="input-group-horizontal" style="display: grid; grid-template-columns: 1fr;">
+                    <button id="share-btn" class="btn btn-fill display-none">
+                        <svg class="material-symbols-rounded" aria-hidden="true"><use href="/images/symbols_rounded.svg#edit"></use></svg>
+                        <span>Share</span>
+                    </button>
+                    <button id="new-game-btn" class="btn btn-fill btn-primary">
+                        <span class="dailyMode-hide">New Game</span>
+                        <span class="dailyMode-show">Free Play</span>
+                        <svg class="material-symbols-rounded" aria-hidden="true"><use href="/images/symbols_rounded.svg#arrow_forward"></use></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="right-area">
+            <div id="outline-container" class="card loading">
+                <div id="outline-body">
+                    <svg id="outline-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+                </div>
+                <div id="outline-loading">Loading outline…</div>
+            </div>
+
+            <div id="world-panel" class="card">
+                <div class="world-bg" aria-hidden="true"></div>
+                <svg class="world-svg" viewBox="-180 -83.645 360 173.645" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+        </div>
+        <div id="bottom-area">
+            <button id="open-world-btn" class="btn btn-wide text-small">
+                <svg class="material-symbols-rounded" aria-hidden="true"><use href="/images/symbols_rounded.svg#map"></use></svg>
+                <span>View Map</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<dialog id="modal-guess" class="modal">
+    <div class="content">
+        <div class="header">
+            <h2>Pick a Territory</h2>
+            <button class="btn btn-secondary btn-fill btn-modal-close" aria-label="Close" onclick="closeModal()"></button>
+        </div>
+        <div class="body">
+            <div id="candidatePanel">
+                <div class="search-box">
+                    <input type="text" id="picker-filter" placeholder="Filter territories…" autocomplete="off" />
+                </div>
+                <div id="picker-grid" class="grid picker-grid"></div>
+            </div>
+        </div>
+    </div>
+</dialog>
+
+<dialog id="modal-world" class="modal">
+    <div class="content">
+        <div class="header">
+            <h2>World Map</h2>
+            <button class="btn btn-secondary btn-fill btn-modal-close" aria-label="Close" onclick="closeModal()"></button>
+        </div>
+        <div class="body">
+            <div class="world-map-frame">
+                <div class="world-bg" aria-hidden="true"></div>
+                <svg class="world-svg" viewBox="-180 -83.645 360 173.645" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+        </div>
+    </div>
+</dialog>
+
+<div class="css-loader-container loading-show">
+    <div class="css-loader"></div>
+</div>
+        </main>
+    </div>
+
+    <script src="/includes.js"></script>
+    <script src="api.js" defer></script><script src="ui.js" defer></script>
+</body>
+
+</html>
